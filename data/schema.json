@@ -1,0 +1,29 @@
+{
+  "note": "All vendors, customers and invoices in this project are fictional.",
+  "currencies_allowed": ["SAR", "USD", "EUR", "AED"],
+  "amount_tolerance": 0.01,
+  "required_fields": ["invoice_number", "invoice_date", "vendor_name", "customer_name", "currency", "line_items", "subtotal", "vat_amount", "total"],
+  "fields": {
+    "invoice_number": "Invoice identifier exactly as printed",
+    "invoice_date": "Issue date in YYYY-MM-DD format",
+    "due_date": "Payment due date in YYYY-MM-DD format, or null if absent",
+    "vendor_name": "Name of the company issuing the invoice",
+    "customer_name": "Name of the company or person being billed",
+    "currency": "Three-letter currency code such as SAR",
+    "line_items": "List of items, each with description, quantity, unit_price and line_total",
+    "subtotal": "Sum of the line totals before VAT, as printed",
+    "vat_rate": "VAT rate as a decimal, for example 0.15, or null if not printed",
+    "vat_amount": "VAT amount as printed",
+    "total": "Final amount payable, as printed"
+  },
+  "validation_rules": [
+    "R1: every required field is present and not null",
+    "R2: invoice_date and due_date are valid calendar dates",
+    "R3: due_date is not earlier than invoice_date",
+    "R4: for each line item, quantity multiplied by unit_price equals line_total",
+    "R5: the sum of all line totals equals the subtotal",
+    "R6: subtotal multiplied by vat_rate equals vat_amount (checked only when vat_rate is printed)",
+    "R7: subtotal plus vat_amount equals total",
+    "R8: currency is one of the allowed currencies"
+  ]
+}
